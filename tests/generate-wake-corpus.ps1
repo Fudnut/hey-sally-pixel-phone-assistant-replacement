@@ -22,6 +22,10 @@ try {
             $synth.SetOutputToNull()
             $records += [pscustomobject]@{file=$file; phrase=$phrases[$i]; voice=$voice.VoiceInfo.Name; expected=($i -lt 2)}
         }
+        $synth.Rate = 0
+        $synth.SetOutputToWaveFile((Join-Path $base "$($voice.VoiceInfo.Name.Replace(' ', '-'))-hey.wav"), $format)
+        $synth.Speak('Hey')
+        $synth.SetOutputToNull()
     }
 } finally { $synth.Dispose() }
 if ($records.Count -eq 0) { throw 'Install a local Windows speech voice before generating the test corpus.' }
